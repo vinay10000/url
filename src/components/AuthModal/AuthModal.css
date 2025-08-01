@@ -1,0 +1,677 @@
+/* Authentication Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--spacing-lg);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: var(--color-surface);
+  border: none;
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-textMuted);
+  padding: 0.5rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  border-radius: 8px;
+}
+
+.modal-close:hover {
+  background: var(--color-surfaceHover);
+  color: var(--color-text);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  outline: none;
+  background: var(--color-background);
+  color: var(--color-text);
+  min-height: 48px;
+}
+
+.form-group input::placeholder {
+  color: var(--color-textMuted);
+}
+
+.form-group input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.guest-info-text {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--color-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.guest-info-text p {
+  margin: 0.5rem 0;
+  color: var(--color-textSecondary);
+  font-size: 0.9rem;
+}
+
+.guest-hint {
+  font-size: 0.8rem !important;
+  color: var(--color-textMuted) !important;
+  margin-top: 0.5rem;
+}
+
+.auth-submit-btn {
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--color-primary);
+  border: none;
+  color: white !important;
+  transition: all var(--transition-fast);
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background: var(--color-primaryHover);
+  transform: translateY(-1px);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.auth-switch p {
+  margin: 0.5rem 0;
+  color: var(--color-textSecondary);
+  font-size: 0.9rem;
+}
+
+.switch-mode-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color var(--transition-fast);
+}
+
+.switch-mode-btn:hover {
+  color: var(--color-primaryHover);
+}
+
+.demo-notice {
+  text-align: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.demo-notice p {
+  margin: 0;
+  color: #718096;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 1rem;
+  }
+  
+  .modal-content {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+
+  .modal-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .auth-form {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 0.5rem;
+  }
+  
+  .modal-content {
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+  
+  .auth-form {
+    gap: 1rem;
+  }
+  
+  .form-group input {
+    min-height: 44px;
+    padding: 0.875rem;
+  }
+  
+  .auth-submit-btn {
+    min-height: 44px;
+    padding: 0.875rem;
+  }
+}/* F
+orgot Password Styles */
+.forgot-password-link {
+  text-align: right;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.forgot-password-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-password-btn:hover {
+  color: #5a67d8;
+  text-decoration: underline;
+}
+
+/* Modal Title Section */
+.modal-title-section h2 {
+  margin: 0 0 0.5rem 0;
+  color: #2d3748;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.modal-description {
+  margin: 0;
+  color: #718096;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  margin: 1.5rem 0 2rem 0;
+  padding: 0 1rem;
+}
+
+.progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #718096;
+  transition: all 0.3s ease;
+}
+
+.step-label {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 500;
+  text-align: center;
+}
+
+.progress-step.active .step-number {
+  background: #667eea;
+  color: white;
+}
+
+.progress-step.active .step-label {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.progress-step.completed .step-number {
+  background: #48bb78;
+  color: white;
+}
+
+.progress-step.completed .step-label {
+  color: #48bb78;
+}
+
+.progress-line {
+  flex: 1;
+  height: 2px;
+  background: #e2e8f0;
+  margin: 0 1rem;
+  position: relative;
+  top: -16px;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.back-btn {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  background: #f7fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.back-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-submit-btn {
+  flex: 2;
+}
+
+/* Form Hints */
+.form-hint {
+  color: #718096;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-top: 0.25rem;
+}
+
+.password-hint {
+  color: #e53e3e;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Resend Section */
+.resend-section {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.resend-section p {
+  margin: 0;
+  color: #718096;
+  font-size: 0.875rem;
+}
+
+.resend-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.875rem;
+}
+
+.resend-btn:hover {
+  color: #5a67d8;
+}
+
+.resend-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Forgot Password Modal Specific Styles */
+.forgot-password-modal {
+  max-width: 500px;
+  background: #2d3748;
+  border: 1px solid #4a5568;
+}
+
+.forgot-password-modal .modal-title-section h2 {
+  color: #e2e8f0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.forgot-password-modal .modal-description {
+  color: #a0aec0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Progress Indicator Dark Theme */
+.forgot-password-modal .progress-indicator {
+  margin: 2rem 0;
+  padding: 0 1rem;
+}
+
+.forgot-password-modal .step-number {
+  background: #4a5568;
+  color: #a0aec0;
+  border: 2px solid #4a5568;
+}
+
+.forgot-password-modal .step-label {
+  color: #a0aec0;
+}
+
+.forgot-password-modal .progress-step.active .step-number {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.forgot-password-modal .progress-step.active .step-label {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.forgot-password-modal .progress-step.completed .step-number {
+  background: #10b981;
+  color: white;
+  border-color: #10b981;
+}
+
+.forgot-password-modal .progress-step.completed .step-label {
+  color: #34d399;
+}
+
+.forgot-password-modal .progress-line {
+  background: #4a5568;
+}
+
+/* Form Elements Dark Theme */
+.forgot-password-modal .form-group input {
+  background: #1a2332;
+  border: 1px solid #4a5568;
+  color: #e2e8f0;
+}
+
+.forgot-password-modal .form-group input::placeholder {
+  color: #a0aec0;
+}
+
+.forgot-password-modal .form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.forgot-password-modal .form-hint {
+  color: #a0aec0;
+  background: #374151;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border-left: 3px solid #2563eb;
+  margin-top: 0.5rem;
+}
+
+/* Buttons Dark Theme */
+.forgot-password-modal .back-btn {
+  background: #374151;
+  color: #e2e8f0;
+  border: 1px solid #4a5568;
+}
+
+.forgot-password-modal .back-btn:hover {
+  background: #4a5568;
+  border-color: #6b7280;
+}
+
+.forgot-password-modal .auth-submit-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.forgot-password-modal .auth-submit-btn:hover {
+  background: #1d4ed8;
+}
+
+.forgot-password-modal .resend-btn {
+  color: #60a5fa;
+}
+
+.forgot-password-modal .resend-btn:hover {
+  color: #3b82f6;
+}
+
+.forgot-password-modal .resend-section {
+  border-top: 1px solid #4a5568;
+  background: #374151;
+  margin: 1.5rem -2rem -2rem -2rem;
+  padding: 1.5rem 2rem;
+  border-radius: 0 0 20px 20px;
+}
+
+.forgot-password-modal .resend-section p {
+  color: #a0aec0;
+  margin: 0;
+}
+
+/* Mobile Responsive for Forgot Password */
+@media (max-width: 768px) {
+  .forgot-password-modal {
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+  
+  .progress-indicator {
+    padding: 0 0.5rem;
+  }
+  
+  .step-number {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+  
+  .step-label {
+    font-size: 0.7rem;
+  }
+  
+  .progress-line {
+    margin: 0 0.5rem;
+    top: -14px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .back-btn,
+  .auth-submit-btn {
+    flex: none;
+  }
+
+  .forgot-password-modal .resend-section {
+    margin: 1.5rem -1.5rem -1.5rem -1.5rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .forgot-password-modal {
+    margin: 0.5rem;
+    padding: 1.5rem;
+  }
+  
+  .forgot-password-modal .modal-title-section h2 {
+    font-size: 1.25rem;
+  }
+  
+  .forgot-password-modal .modal-description {
+    font-size: 0.8rem;
+  }
+  
+  .progress-steps {
+    padding: 0;
+  }
+  
+  .step-number {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+  
+  .step-label {
+    font-size: 0.65rem;
+  }
+  
+  .progress-line {
+    margin: 0 0.25rem;
+    top: -12px;
+  }
+
+  .forgot-password-modal .resend-section {
+    margin: 1.5rem -1.5rem -1.5rem -1.5rem;
+    padding: 1rem 1.5rem;
+  }
+}/* Signi
+n Actions Layout */
+.signin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.forgot-password-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  padding: 0;
+}
+
+.forgot-password-btn:hover {
+  color: var(--color-primaryHover);
+}
+
+.signin-actions .auth-submit-btn {
+  margin-top: 0;
+  flex: 1;
+  min-width: 120px;
+}
+
+/* Mobile responsive for signin actions */
+@media (max-width: 480px) {
+  .signin-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  
+  .forgot-password-btn {
+    text-align: center;
+    order: 2;
+  }
+  
+  .signin-actions .auth-submit-btn {
+    order: 1;
+    min-width: auto;
+  }
+}

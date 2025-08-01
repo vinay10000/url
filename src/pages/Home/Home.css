@@ -1,0 +1,155 @@
+/* Home Page Styles */
+.home-page {
+  min-height: 100vh;
+  background: var(--color-background);
+  transition: background-color var(--transition-normal);
+}
+
+.home-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+}
+
+/* Results Section */
+.results-section {
+  margin-bottom: var(--spacing-2xl);
+  animation: fadeIn 0.6s ease;
+}
+
+.results-section h2 {
+  margin: 0 0 var(--spacing-lg) 0;
+  color: var(--color-text);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Save Notice */
+.save-notice {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  animation: slideIn 0.5s ease;
+}
+
+.save-notice p {
+  margin: 0;
+  color: var(--color-warning);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.inline-signup-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  margin: 0 var(--spacing-xs);
+  transition: color var(--transition-fast);
+}
+
+.inline-signup-btn:hover {
+  color: var(--color-primaryHover);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  animation: fadeIn 0.8s ease;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.6;
+  filter: grayscale(0.3);
+}
+
+.empty-state h3 {
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--color-textSecondary);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .home-content {
+    padding: 1rem;
+  }
+
+  .results-section {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state {
+    padding: 2rem 1rem;
+  }
+
+  .empty-icon {
+    font-size: 3rem;
+  }
+
+  .empty-state h3 {
+    font-size: 1.25rem;
+  }
+
+  .empty-state p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-content {
+    padding: 0.75rem;
+  }
+
+  .results-section {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .results-section h2 {
+    font-size: 1.25rem;
+  }
+
+  .save-notice {
+    padding: 0.875rem;
+  }
+
+  .save-notice p {
+    font-size: 0.875rem;
+  }
+
+  .empty-state h3 {
+    font-size: 1.1rem;
+  }
+
+  .empty-state p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-content {
+    padding: 0.75rem;
+  }
+}

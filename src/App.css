@@ -1,0 +1,42 @@
+/* Global App Styles */
+.app {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--color-background);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: background-color var(--transition-normal);
+}
+
+/* Loading Spinner */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+.loading-spinner {
+  text-align: center;
+  color: var(--color-text);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto var(--spacing-md);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
